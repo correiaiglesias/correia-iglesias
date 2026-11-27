@@ -8,10 +8,6 @@ instagramLabel: 'Instagram'
 instagramNote: 'Explore my work and recent projects.'
 enquiryTitle: 'Your enquiry'
 enquiryNote: 'Please include a brief description of your project, its location and your preferred timeframe so we can discuss the next steps.'
-phoneLabel: 'Phone'
 email: 'geral@correiaiglesias.pt'
-phone: '+315 910000000'
-phonePlaceholder: true
-phoneNote: 'Placeholder – to be updated.'
 instagram: 'https://instagram.com/correia.iglesias'
 ---

@@ -46,13 +46,6 @@
   parent = "social"
 
 [[main]]
-  identifier = "equestrian"
-  name = "Reitzentrum"
-  weight = 20
-  pageRef = "social/equestrian-centre"
-  parent = "social"
-
-[[main]]
   identifier = "blog"
   name = "Blog"
   weight = 50

@@ -8,10 +8,6 @@ instagramLabel: 'Instagram'
 instagramNote: 'Einblicke in meine Arbeit und aktuelle Projekte.'
 enquiryTitle: 'Ihre Anfrage'
 enquiryNote: 'Beschreiben Sie kurz Ihr Vorhaben, den Standort und Ihren gewünschten Zeitrahmen. So können wir die nächsten Schritte gemeinsam besprechen.'
-phoneLabel: 'Telefon'
 email: 'geral@correiaiglesias.pt'
-phone: '+315 910000000'
-phonePlaceholder: true
-phoneNote: 'Platzhalter – wird noch aktualisiert.'
 instagram: 'https://instagram.com/correia.iglesias'
 ---

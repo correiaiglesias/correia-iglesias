@@ -12,17 +12,6 @@
       <p>{{ .Params.emailNote }}</p>
       <a class="contact-link contact-email" href="mailto:{{ .Params.email }}">{{ .Params.email }}</a>
     </section>
-    {{ with .Params.phone }}
-    <section class="contact-card">
-      <h2>{{ $.Params.phoneLabel }}</h2>
-      {{ with $.Params.phoneNote }}<p>{{ . }}</p>{{ end }}
-      {{ if $.Params.phonePlaceholder }}
-      <span>{{ . }}</span>
-      {{ else }}
-      <a class="contact-link" href="tel:{{ replaceRE `[^+0-9]` `` . }}">{{ . }}</a>
-      {{ end }}
-    </section>
-    {{ end }}
     <section class="contact-card">
       <h2>{{ .Params.instagramLabel }}</h2>
       <p>{{ .Params.instagramNote }}</p>
