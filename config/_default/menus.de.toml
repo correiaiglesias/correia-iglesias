@@ -1,0 +1,78 @@
+# Navigation for de
+
+[[main]]
+  identifier = "about"
+  name = "Über"
+  weight = 20
+  pageRef = "about"
+
+[[main]]
+  identifier = "architecture"
+  name = "Architektur"
+  weight = 30
+
+[[main]]
+  identifier = "projects"
+  name = "Projekte"
+  weight = 10
+  pageRef = "projects"
+  parent = "architecture"
+
+[[main]]
+  identifier = "interiors"
+  name = "Innenarchitektur"
+  weight = 20
+  pageRef = "interiors"
+  parent = "architecture"
+
+[[main]]
+  identifier = "landscape"
+  name = "Landschaftsarchitektur"
+  weight = 30
+  pageRef = "landscape"
+  parent = "architecture"
+
+[[main]]
+  identifier = "social"
+  name = "Soziale Projekte"
+  weight = 40
+  pageRef = "social"
+
+[[main]]
+  identifier = "cohousing"
+  name = "Gemeinschaftliches Wohnen"
+  weight = 10
+  pageRef = "social/co-housing"
+  parent = "social"
+
+[[main]]
+  identifier = "equestrian"
+  name = "Reitzentrum"
+  weight = 20
+  pageRef = "social/equestrian-centre"
+  parent = "social"
+
+[[main]]
+  identifier = "blog"
+  name = "Blog"
+  weight = 50
+  pageRef = "blog"
+
+[[main]]
+  identifier = "contacts"
+  name = "Kontakt"
+  weight = 60
+  pageRef = "contacts"
+
+[[main]]
+  identifier = "instagram"
+  pre = "instagram"
+  url = "https://instagram.com/correia.iglesias"
+  weight = 70
+
+
+[[main]]
+  identifier = "services"
+  name = "Leistungen"
+  pageRef = "services"
+  weight = 25

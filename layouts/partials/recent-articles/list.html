@@ -1,0 +1,3 @@
+{{ $limit := .Site.Params.homepage.showRecentItems | default 5 }}
+{{ $pages := first $limit (.Paginate (where .Site.RegularPages "Type" "in" .Site.Params.mainSections)).Pages }}
+{{ partial "image-grid.html" $pages }}

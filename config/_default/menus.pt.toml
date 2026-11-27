@@ -1,0 +1,78 @@
+# Navigation for pt
+
+[[main]]
+  identifier = "about"
+  name = "Sobre"
+  weight = 20
+  pageRef = "about"
+
+[[main]]
+  identifier = "architecture"
+  name = "Arquitetura"
+  weight = 30
+
+[[main]]
+  identifier = "projects"
+  name = "Projetos"
+  weight = 10
+  pageRef = "projects"
+  parent = "architecture"
+
+[[main]]
+  identifier = "interiors"
+  name = "Interiores"
+  weight = 20
+  pageRef = "interiors"
+  parent = "architecture"
+
+[[main]]
+  identifier = "landscape"
+  name = "Arquitetura paisagista"
+  weight = 30
+  pageRef = "landscape"
+  parent = "architecture"
+
+[[main]]
+  identifier = "social"
+  name = "Projetos sociais"
+  weight = 40
+  pageRef = "social"
+
+[[main]]
+  identifier = "cohousing"
+  name = "Habitação colaborativa"
+  weight = 10
+  pageRef = "social/co-housing"
+  parent = "social"
+
+[[main]]
+  identifier = "equestrian"
+  name = "Centro equestre"
+  weight = 20
+  pageRef = "social/equestrian-centre"
+  parent = "social"
+
+[[main]]
+  identifier = "blog"
+  name = "Blog"
+  weight = 50
+  pageRef = "blog"
+
+[[main]]
+  identifier = "contacts"
+  name = "Contactos"
+  weight = 60
+  pageRef = "contacts"
+
+[[main]]
+  identifier = "instagram"
+  pre = "instagram"
+  url = "https://instagram.com/correia.iglesias"
+  weight = 70
+
+
+[[main]]
+  identifier = "services"
+  name = "Serviços"
+  pageRef = "services"
+  weight = 25

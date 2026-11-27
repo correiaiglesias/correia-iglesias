@@ -1,0 +1,38 @@
+<div class="recent-image-grid">
+  {{ range . }}
+    {{ $image := "" }}
+    {{/* Resolve images against each project bundle, rather than the homepage. */}}
+    {{ with .Params.featureimage }}
+      {{ $image = resources.Get . }}
+    {{ end }}
+    {{ $page := . }}
+    {{ with .Params.featureimage }}
+      {{ with $page.Resources.Get . }}{{ $image = . }}{{ end }}
+    {{ end }}
+    {{ if not $image }}{{ $image = .Resources.GetMatch "*feature*" }}{{ end }}
+    {{ if not $image }}
+      {{ with .Resources.ByType "image" }}{{ $image = index . 0 }}{{ end }}
+    {{ end }}
+    <a class="recent-image-link" href="{{ .RelPermalink }}">
+      <figure>
+        <div class="project-image-frame">
+        {{ with $image }}
+          {{ $thumbnail := . }}
+          {{ if not (or site.Params.disableImageOptimization (eq .MediaType.SubType "svg")) }}
+            {{ $thumbnail = .Fill "900x675 Center" }}
+          {{ end }}
+          <img class="nozoom" src="{{ $thumbnail.RelPermalink }}" alt="{{ $page.Title }}" width="900" height="675" loading="lazy" decoding="async">
+        {{ else }}
+          {{ $placeholderLabels := dict "en" "Images coming soon" "pt" "Imagens em breve" "es" "Imágenes próximamente" "de" "Bilder folgen in Kürze" }}
+          <div class="recent-image-placeholder"><span>{{ index $placeholderLabels .Language.Lang | default "Images coming soon" }}</span></div>
+        {{ end }}
+        {{ if eq .Section "projects" }}
+          {{ $statusLabels := dict "en" "On-going" "pt" "Em curso" "es" "En curso" "de" "In Bearbeitung" }}
+          <span class="project-status-label">{{ index $statusLabels .Language.Lang | default "On-going" }}</span>
+        {{ end }}
+        </div>
+        <figcaption>{{ .Title }}</figcaption>
+      </figure>
+    </a>
+  {{ end }}
+</div>

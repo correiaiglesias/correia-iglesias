@@ -1,0 +1,25 @@
+{{ define "main" }}
+<article class="contact-page services-page">
+  <header class="contact-intro">
+    <p class="contact-eyebrow">{{ .Site.Title }}</p>
+    <h1>{{ .Title }}</h1>
+    <p class="contact-lead">{{ .Description }}</p>
+    <p class="contact-description">{{ .Params.intro }}</p>
+  </header>
+  <div class="services-grid">
+    {{ range $index, $service := .Params.services }}
+    <section class="contact-card">
+      <p class="contact-eyebrow" aria-hidden="true">{{ printf "%02d" (add $index 1) }}</p>
+      <h2>{{ $service.title }}</h2>
+      <p>{{ $service.text }}</p>
+    </section>
+    {{ end }}
+  </div>
+  <section class="contact-enquiry">
+    <h2>{{ .Params.cta }}</h2>
+    {{ with .Site.GetPage "/contacts" }}
+      <a class="contact-link" href="{{ .RelPermalink }}">{{ $.Params.contactLabel }} &rarr;</a>
+    {{ end }}
+  </section>
+</article>
+{{ end }}

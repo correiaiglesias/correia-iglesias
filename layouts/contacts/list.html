@@ -1,0 +1,37 @@
+{{ define "main" }}
+<article class="contact-page">
+  <header class="contact-intro">
+    <p class="contact-eyebrow">{{ .Site.Title }}</p>
+    <h1>{{ .Title }}</h1>
+    <p class="contact-lead">{{ .Description }}</p>
+    <p class="contact-description">{{ .Params.intro }}</p>
+  </header>
+  <div class="contact-grid">
+    <section class="contact-card">
+      <h2>{{ .Params.emailLabel }}</h2>
+      <p>{{ .Params.emailNote }}</p>
+      <a class="contact-link contact-email" href="mailto:{{ .Params.email }}">{{ .Params.email }}</a>
+    </section>
+    {{ with .Params.phone }}
+    <section class="contact-card">
+      <h2>{{ $.Params.phoneLabel }}</h2>
+      {{ with $.Params.phoneNote }}<p>{{ . }}</p>{{ end }}
+      {{ if $.Params.phonePlaceholder }}
+      <span>{{ . }}</span>
+      {{ else }}
+      <a class="contact-link" href="tel:{{ replaceRE `[^+0-9]` `` . }}">{{ . }}</a>
+      {{ end }}
+    </section>
+    {{ end }}
+    <section class="contact-card">
+      <h2>{{ .Params.instagramLabel }}</h2>
+      <p>{{ .Params.instagramNote }}</p>
+      <a class="contact-link" href="{{ .Params.instagram }}" target="_blank" rel="noopener noreferrer">@correia.iglesias <span aria-hidden="true">↗</span></a>
+    </section>
+  </div>
+  <section class="contact-enquiry">
+    <h2>{{ .Params.enquiryTitle }}</h2>
+    <p>{{ .Params.enquiryNote }}</p>
+  </section>
+</article>
+{{ end }}

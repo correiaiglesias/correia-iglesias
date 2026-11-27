@@ -1,0 +1,24 @@
+{{ if .IsTranslated }}
+  <div class="translation nested-menu">
+    <button type="button" class="cursor-pointer flex items-center gap-2 bf-icon-color-hover"
+            aria-label="{{ i18n "language_picker" }}: {{ .Language.Params.displayName }}"
+            aria-haspopup="true" aria-expanded="false">
+      <span aria-hidden="true">{{ partial "icon.html" "language" }}</span>
+      <span class="text-sm font-medium">{{ .Language.Params.displayName }} ▾</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+      {{ range .AllTranslations }}
+        <a href="{{ .RelPermalink }}"
+         hreflang="{{ .Language.Locale | default .Language.Lang }}"
+         lang="{{ .Language.Lang }}"
+         title="{{ .Language.Label | default .Language.Params.displayName }}"
+         class="flex items-center px-3 py-1 text-sm bf-icon-color-hover{{ if eq .Language.Lang $.Language.Lang }} font-bold{{ end }}"
+         {{ if eq .Language.Lang $.Language.Lang }}aria-current="page"{{ end }}>
+        {{- .Language.Params.displayName -}}
+        </a>
+      {{ end }}
+      </li>
+    </ul>
+  </div>
+{{ end }}
