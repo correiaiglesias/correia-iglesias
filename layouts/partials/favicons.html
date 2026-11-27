@@ -1,0 +1,2 @@
+{{ $icon := resources.Get "img/logo-horizontal.svg" | fingerprint }}
+<link rel="icon" type="image/svg+xml" sizes="any" href="{{ $icon.RelPermalink }}">
